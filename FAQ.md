@@ -1,6 +1,6 @@
 **Is `quicklink` guaranteed to make your web pages load faster?**
 
-`quicklink` attempts to use a heuristic (pages in the user's viewport) to decide what links to prefetch for an experience. These _may_ be pages your user is going to visit next, but there is no guarantee this is the case. With this in mind, we recommend measuring the impact `quicklink` can have on your experience. 
+`quicklink` attempts to use a heuristic (pages in the user's viewport) to decide what links to prefetch for an experience. These _may_ be pages your user is going to visit next, but there is no guarantee this is the case. With this in mind, we recommend measuring the impact `quicklink` can have on your experience (tools before rules and all that.. :)) 
 
 [WebPageTest](https://webpagetest.org) supports measuring page-load performance from one page to another (via it's support for [scripting](https://sites.google.com/a/webpagetest.org/docs/using-webpagetest/scripting) and this is the mechanism we use to determine if `quicklink` improved performance for an experience. 
 
@@ -27,6 +27,10 @@ We cloned some pages from The Guardian, re-hosting them on Firebase. For the sam
 WebPageTest traces for the [before](https://www.webpagetest.org/result/181204_50_90aaa9051758dee0a70d034d0ceac881/1/details/
 ) and [after](https://www.webpagetest.org/result/181204_M7_81ce496b99cbfc36fc6197df88ff5f50/2/details/
 ) are both available.
+
+We similarly cloned some pages from the Google blog (blog.google). For a user-flow from the homepage to a new story, `quicklink` only shaved off 0.1s when this page was prefetched. This is one demonstration that prefetching isn't a silver bullet and while it may have been worth using in the case of the Guardian, probably makes less sense here. 
+
+![The Google Blog](https://i.imgur.com/NjQ4bmF.png)
 
 **Does `quicklink` improve the first-load experience of web pages?**
 
