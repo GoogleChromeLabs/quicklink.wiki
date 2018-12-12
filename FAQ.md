@@ -1,6 +1,6 @@
 **Is `quicklink` guaranteed to make your web pages load faster?**
 
-`quicklink` attempts to use a heuristic (pages in the user's viewport) to decide what links to prefetch for an experience. These _may_ be pages your user is going to visit next, but there is no guarantee this is the case. With this in mind, we recommend measuring the impact `quicklink` can have on your experience (tools not rules and all that.. :)) 
+No 😄`quicklink` attempts to use a heuristic (pages in the user's viewport) to decide what links to prefetch for an experience. These _may_ be pages your user is going to visit next, but there is no guarantee this is the case. With this in mind, we recommend measuring the impact `quicklink` can have on your experience (tools not rules and all that.. :)) 
 
 [WebPageTest](https://webpagetest.org) supports measuring page-load performance from one page to another (via it's support for [scripting](https://sites.google.com/a/webpagetest.org/docs/using-webpagetest/scripting) and this is the mechanism we use to determine if `quicklink` improved performance for an experience. 
 
@@ -41,3 +41,7 @@ This is in no way exhaustive benchmarking. We hope to do more of this in the nea
 **Doesn't eagerly prefetching pages waste bandwidth and system resources?**
 
 `quicklink` intentionally checks if a user has opted into a Data Saver mode or is on a network connection that is effectively slow. If this is the case, we bail on prefetching entirely. We want to be mindful of your data usage. If however you're on a connection that is effectively faster (think 4G, WiFi etc) and you haven't turned on a Data Saver mode for your browser, we do prefetch. 
+
+**Shouldn't browsers explore automatically using some of these types of optimizations?**
+
+Some browsers have (but don't necessarily use the same heuristics `quicklink` does). Chrome has [supported](https://support.google.com/chrome/answer/1385029?co=GENIE.Platform%3DDesktop&hl=en) opting into a `Use a prediction service to load pages more quickly` mode. 
