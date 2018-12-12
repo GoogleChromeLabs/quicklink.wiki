@@ -28,11 +28,7 @@ WebPageTest traces for the [before](https://www.webpagetest.org/result/181204_50
 ) and [after](https://www.webpagetest.org/result/181204_M7_81ce496b99cbfc36fc6197df88ff5f50/2/details/
 ) are both available.
 
-We similarly cloned some pages from the Google blog (blog.google). For a user-flow from the homepage to a new story, `quicklink` only shaved off 0.1s when this page was prefetched. This is one demonstration that prefetching isn't a silver bullet and while it may have been worth using in the case of the Guardian, probably makes less sense here. 
-
 This is in no way exhaustive benchmarking. We hope to do more of this in the near-future.
-
-![The Google Blog](https://i.imgur.com/NjQ4bmF.png)
 
 **Does `quicklink` improve the first-load experience of web pages?**
 
