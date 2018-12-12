@@ -4,6 +4,18 @@
 
 [WebPageTest](https://webpagetest.org) supports measuring page-load performance from one page to another (via it's support for [scripting](https://sites.google.com/a/webpagetest.org/docs/using-webpagetest/scripting) and this is the mechanism we use to determine if `quicklink` improved performance for an experience. 
 
+For example:
+
+```
+navigate    https://example.com
+sleep    30
+navigate    https://example.com/page-2.html
+sleep    30
+navigate    https://example.com/page-3.html
+```
+
+A baseline test might measure how long it takes to load and navigate from the homepage -> page-2 -> page-3. A comparison might look at whether `quicklink` improved how quickly page-2 or page-3 could load up when prefetched.
+
 **What kind of performance improvements can I expect to see if I use `quicklink`?**
 
 This can vary based on the architecture of your site and links within the viewport users actually end up navigating to. That said, we can look at a case study of using `quicklink` on some leaf pages for a re-hosted version of some sites for science.
