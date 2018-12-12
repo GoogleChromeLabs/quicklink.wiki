@@ -4,6 +4,18 @@
 
 [WebPageTest](https://webpagetest.org) supports measuring page-load performance from one page to another (via it's support for [scripting](https://sites.google.com/a/webpagetest.org/docs/using-webpagetest/scripting) and this is the mechanism we use to determine if `quicklink` improved performance for an experience. 
 
+**What kind of performance improvements can I expect to see if I use `quicklink`?**
+
+This can vary based on the architecture of your site and links within the viewport users actually end up navigating to. That said, we can look at a case study of using `quicklink` on some leaf pages for a re-hosted version of some sites for science.
+
+We cloned some pages from The Guardian, re-hosting them on Firebase. For the same user-flows, a page prefetched with `quicklink` was able to fully load on 3G network connection/Moto G4 in just 1.3s (bottom row). Compare that to the 1.9s it took without any prefetching (top row).
+
+ ![before/after comparison of the guardian. With quicklink, the page loads faster.](https://i.imgur.com/qfbtWEL.png)
+
+WebPageTest traces for the [before](https://www.webpagetest.org/result/181204_50_90aaa9051758dee0a70d034d0ceac881/1/details/
+) and [after](https://www.webpagetest.org/result/181204_M7_81ce496b99cbfc36fc6197df88ff5f50/2/details/
+) are both available.
+
 **Does `quicklink` improve the first-load experience of web pages?**
 
 `quicklink` is focused on attempting to improve the user-experience of subsequent navigations on a site. This means that it won't improve page load performance for the first page in a funnel loading it, but it should hopefully improve perceived latency of the next page (if it is a page that met the criteria for being prefetched). 
