@@ -1,6 +1,6 @@
 **Is `quicklink` guaranteed to make your web pages load faster?**
 
-No 😄`quicklink` attempts to use a heuristic (pages in the user's viewport) to decide what links to prefetch for an experience. These _may_ be pages your user is going to visit next, but there is no guarantee this is the case. With this in mind, we recommend measuring the impact `quicklink` can have on your experience (tools not rules and all that.. :)) 
+No. `quicklink` attempts to use a heuristic (links in the user's viewport) to decide what links to prefetch for an experience. These _may_ be pages your user is going to visit next, but there is no guarantee this is the case. With this in mind, we recommend measuring the impact `quicklink` can have on your experience (tools not rules and all that.. :)) 
 
 [WebPageTest](https://webpagetest.org) supports measuring page-load performance from one page to another (via it's support for [scripting](https://sites.google.com/a/webpagetest.org/docs/using-webpagetest/scripting) and this is the mechanism we use to determine if `quicklink` improved performance for an experience. 
 
