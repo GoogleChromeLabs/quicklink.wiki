@@ -2,6 +2,10 @@
 
 No. `quicklink` attempts to use a heuristic (links in the user's viewport) to decide what links to prefetch for an experience. These _may_ be pages your user is going to visit next, but there is no guarantee this is the case. With this in mind, we recommend measuring the impact `quicklink` can have on your experience (tools not rules and all that.. :)) 
 
+If you are looking for a more advanced set of heuristics to decide whether resources should be prefetched, we also recommend trying [Guess.js](https://guess-js.github.io/) which takes an analytics-driven approach to this problem.
+
+**How can I measure the impact `quicklink` has on my site?***
+
 [WebPageTest](https://webpagetest.org) supports measuring page-load performance from one page to another (via it's support for [scripting](https://sites.google.com/a/webpagetest.org/docs/using-webpagetest/scripting) and this is the mechanism we use to determine if `quicklink` improved performance for an experience. 
 
 For example:
@@ -28,7 +32,12 @@ WebPageTest traces for the [before](https://www.webpagetest.org/result/181204_50
 ) and [after](https://www.webpagetest.org/result/181204_M7_81ce496b99cbfc36fc6197df88ff5f50/2/details/
 ) are both available.
 
-This is in no way exhaustive benchmarking. We hope to do more of this in the near-future.
+For demo purposes, we also deployed a version of the [Google Blog](https://blog.google) on
+Firebase hosting. We then deployed another version of it, adding quicklink to the homepage and benchmarked navigating from the homepage to an article that was automatically prefetched. The prefetched version loaded faster.
+
+Here's a [WebPageTest run](https://www.webpagetest.org/video/view.php?id=181212_4c294265117680f2636676721cc886613fe2eede&data=1) for our [demo](https://keyword-2-ecd7b.firebaseapp.com/) improving page-load performance by up to 4 seconds via quicklink's prefetching. A [video](https://youtu.be/rQ75YEbJicw) comparison of the before/after prefetching is on YouTube.
+
+Please note: this is by no means an exhaustive benchmark of the pros and cons of in-viewport link prefetching. Just a demo of the potential improvements the approach can offer. Your own mileage may heavily vary.
 
 **Does `quicklink` improve the first-load experience of web pages?**
 
