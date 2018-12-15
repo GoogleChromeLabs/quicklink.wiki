@@ -4,7 +4,7 @@ No. `quicklink` attempts to use a heuristic (links in the user's viewport) to de
 
 If you are looking for a more advanced set of heuristics to decide whether resources should be prefetched, we also recommend trying [Guess.js](https://guess-js.github.io/) which takes an analytics-driven approach to this problem.
 
-**How can I measure the impact `quicklink` has on my site?***
+**How can I measure the impact `quicklink` has on my site?**
 
 [WebPageTest](https://webpagetest.org) supports measuring page-load performance from one page to another (via it's support for [scripting](https://sites.google.com/a/webpagetest.org/docs/using-webpagetest/scripting) and this is the mechanism we use to determine if `quicklink` improved performance for an experience. 
 
@@ -50,3 +50,16 @@ Please note: this is by no means an exhaustive benchmark of the pros and cons of
 **Shouldn't browsers explore automatically using some of these types of optimizations?**
 
 Some browsers have (but don't necessarily use the same heuristics `quicklink` does). Chrome has [supported](https://support.google.com/chrome/answer/1385029?co=GENIE.Platform%3DDesktop&hl=en) opting into a `Use a prediction service to load pages more quickly` mode. 
+
+**Is `quicklink` guaranteed to only prefetch resources when a user isn't on a slow connection or when they don't have Save-Data on?**
+
+`quicklink` relies on the Network Information API for signals about a user's effective network connection type (e.g 2G/3G/4G) and whether Save-Data is on. As this API is available in Chromium browsers (e.g Chrome, Brave, Yandex) but not say, mobile Safari, there is a chance you're going to prefetch resources for a user on an iPhone that might be on a slower connection. There are patterns that can be used to work around this. For example, one option is to _only_ prefetch using `quicklink` if a browser supports these signals:
+
+```js
+if (navigator.connection) {
+  if (navigator.connection.effectiveType || navigator.connection.saveData) {
+  // Won't run on browsers without sufficient Network Information API signals
+  quicklink();
+  } 
+}
+```
