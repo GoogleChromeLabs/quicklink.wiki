@@ -58,9 +58,9 @@ Some browsers have (but don't necessarily use the same heuristics `quicklink` do
 There are patterns that can be used to work around this. For example, one option is to _only_ prefetch using `quicklink` if a browser supports these signals:
 
 ```js
-if (navigator.connection) {
+if ("connection" in navigator) {
   if (navigator.connection.effectiveType || navigator.connection.saveData) {
-  // Won't run on browsers without sufficient Network Information API signals
+  // Won't run on browsers without sufficient Network Information API support
   quicklink();
   } 
 }
