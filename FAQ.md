@@ -53,7 +53,9 @@ Some browsers have (but don't necessarily use the same heuristics `quicklink` do
 
 **Is `quicklink` guaranteed to only prefetch resources when a user isn't on a slow connection or when they don't have Save-Data on?**
 
-`quicklink` relies on the Network Information API for signals about a user's effective network connection type (e.g 2G/3G/4G) and whether Save-Data is on. As this API is available in Chromium browsers (e.g Chrome, Brave, Yandex) but not say, mobile Safari, there is a chance you're going to prefetch resources for a user on an iPhone that might be on a slower connection. There are patterns that can be used to work around this. For example, one option is to _only_ prefetch using `quicklink` if a browser supports these signals:
+`quicklink` relies on the Network Information API for signals about a user's effective network connection type (e.g 2G/3G/4G) and whether Save-Data is on. As this API is available in Chromium browsers (e.g Chrome, Brave, Yandex) but not say, mobile Safari, there is a chance you're going to prefetch resources for a user on an iPhone that might be on a slower connection. 
+
+There are patterns that can be used to work around this. For example, one option is to _only_ prefetch using `quicklink` if a browser supports these signals:
 
 ```js
 if (navigator.connection) {
@@ -63,3 +65,15 @@ if (navigator.connection) {
   } 
 }
 ```
+
+**Is it important for users to be able to opt-out of prefetching on a site?**
+
+[Data Savers](https://chrome.google.com/webstore/detail/data-saver/pfmgfdlgomnbgkofeojodiodmgpgmkac?hl=en) allow users to signal to a site if they would prefer lighter data-usage where possible. `quicklink` respects [Save-Data](https://developers.google.com/web/fundamentals/performance/optimizing-content-efficiency/save-data/) preferences where `navigator.connection.saveData` is supported by the browser. 
+
+What if your users aren't likely to know about or use the built-in Data Saving features available in your browser? Or, what if you'd like to offer users a cross-browser data-saving experience? This is also an option. 
+
+> Twitter Lite has a Data saver feature that you can turn on in the settings menu to load lightweight previews of images and help you save up to 70 percent on data usage. 
+
+Large sites like Twitter have [shipped](https://thenextweb.com/twitter/2017/04/06/twitter-lite-loads-faster-and-saves-more-data-on-your-phone-than-the-mobile-app/) custom data-saver modes that don't rely on `navigator.connection.saveData`.
+
+There are a number of UX options you have here, including providing users an opt-in guard for `quicklink` prefetching.
